@@ -123,13 +123,15 @@ const setFullscreenIcon = (): void => {
   createIcons({ icons });
 };
 
-fullscreenButton.addEventListener("click", () => {
+const toggleFullscreen = (): void => {
   if (document.fullscreenElement === null) {
     void document.documentElement.requestFullscreen();
   } else {
     void document.exitFullscreen();
   }
-});
+};
+
+fullscreenButton.addEventListener("click", toggleFullscreen);
 
 document.addEventListener("fullscreenchange", setFullscreenIcon);
 
@@ -153,6 +155,12 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (event.target instanceof HTMLInputElement) {
+    return;
+  }
+
+  if (event.key.toLowerCase() === "f") {
+    event.preventDefault();
+    toggleFullscreen();
     return;
   }
 
