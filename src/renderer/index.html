@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netizen Video</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="identity">
+          <span class="brand">NETIZEN VIDEO</span>
+          <span id="video-name" class="video-name">No video selected</span>
+        </div>
+        <button
+          class="icon-button"
+          id="open-button"
+          type="button"
+          aria-label="Open video"
+          title="Open video"
+        >
+          <i data-lucide="folder-open" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <section class="player-host" aria-label="Video player">
+        <video id="video" preload="metadata"></video>
+        <div id="empty-state" class="empty-state">
+          <i data-lucide="film" aria-hidden="true"></i>
+          <span>Open a video</span>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <button
+          class="icon-button"
+          id="play-button"
+          type="button"
+          aria-label="Play"
+          title="Play"
+          disabled
+        >
+          <i data-lucide="play" aria-hidden="true"></i>
+        </button>
+        <input
+          id="timeline"
+          class="timeline"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.01"
+          aria-label="Timeline"
+          disabled
+        />
+        <time id="time-label">00:00 / 00:00</time>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

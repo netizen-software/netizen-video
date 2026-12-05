@@ -1,0 +1,178 @@
+:root {
+  color: #d8ded7;
+  background: #111311;
+  font-family: "IBM Plex Sans", "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+.app-shell {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #111311;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) 64px;
+  background: #17191d;
+}
+
+.topbar,
+.controls {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0 10px 0 18px;
+  border-bottom: 1px solid #2a302c;
+}
+
+.identity {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.brand {
+  color: #82b1ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.video-name {
+  overflow: hidden;
+  color: #d8ded7;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  place-items: center;
+  color: #b8c0b8;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  color: #e7efe4;
+  background: #252a27;
+  border-color: #364038;
+}
+
+.icon-button:focus-visible,
+.timeline:focus-visible {
+  outline: 2px solid #82b1ff;
+  outline-offset: 2px;
+}
+
+.icon-button:disabled {
+  color: #5f665f;
+  cursor: default;
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+
+.player-host {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  background: #0d0f10;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.empty-state {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  color: #7d867e;
+  font-size: 13px;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.4;
+}
+
+.controls {
+  gap: 12px;
+  padding: 0 18px;
+  border-top: 1px solid #2a302c;
+}
+
+.timeline {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: #82b1ff;
+  cursor: pointer;
+}
+
+.timeline:disabled {
+  cursor: default;
+  accent-color: #5f665f;
+}
+
+#time-label {
+  min-width: 118px;
+  color: #aeb7af;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .brand {
+    display: none;
+  }
+
+  .controls {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  #time-label {
+    min-width: 104px;
+  }
+}
