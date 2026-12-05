@@ -14,6 +14,8 @@ const playButton = document.querySelector<HTMLButtonElement>("#play-button");
 const timeline = document.querySelector<HTMLInputElement>("#timeline");
 const timeLabel = document.querySelector<HTMLTimeElement>("#time-label");
 const volume = document.querySelector<HTMLInputElement>("#volume");
+const fullscreenButton =
+  document.querySelector<HTMLButtonElement>("#fullscreen-button");
 const videoName = document.querySelector<HTMLSpanElement>("#video-name");
 const emptyState = document.querySelector<HTMLElement>("#empty-state");
 
@@ -24,6 +26,7 @@ if (
   timeline === null ||
   timeLabel === null ||
   volume === null ||
+  fullscreenButton === null ||
   videoName === null ||
   emptyState === null
 ) {
@@ -107,6 +110,29 @@ volume.addEventListener("input", () => {
   video.volume = Number(volume.value) / 100;
 });
 
+const setFullscreenIcon = (): void => {
+  const isFullscreen = document.fullscreenElement !== null;
+  fullscreenButton.innerHTML = `<i data-lucide="${isFullscreen ? "minimize" : "maximize"}" aria-hidden="true"></i>`;
+  fullscreenButton.setAttribute(
+    "aria-label",
+    isFullscreen ? "Exit fullscreen" : "Enter fullscreen",
+  );
+  fullscreenButton.title = isFullscreen
+    ? "Exit fullscreen"
+    : "Enter fullscreen";
+  createIcons({ icons });
+};
+
+fullscreenButton.addEventListener("click", () => {
+  if (document.fullscreenElement === null) {
+    void document.documentElement.requestFullscreen();
+  } else {
+    void document.exitFullscreen();
+  }
+});
+
+document.addEventListener("fullscreenchange", setFullscreenIcon);
+
 video.addEventListener("play", () => setPlayIcon("pause"));
 video.addEventListener("pause", () => setPlayIcon("play"));
 video.addEventListener("timeupdate", updateTimeline);
@@ -120,11 +146,34 @@ video.addEventListener("error", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "o") {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "o") {
+    event.preventDefault();
+    void openVideo();
     return;
   }
-  event.preventDefault();
-  void openVideo();
+
+  if (event.target instanceof HTMLInputElement) {
+    return;
+  }
+
+  if (playButton.disabled) {
+    return;
+  }
+
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    video.currentTime = Math.max(0, video.currentTime - 10);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+  } else if (event.code === "Space") {
+    event.preventDefault();
+    if (video.paused) {
+      void video.play();
+    } else {
+      video.pause();
+    }
+  }
 });
 
 document.addEventListener("contextmenu", (event) => event.preventDefault());
