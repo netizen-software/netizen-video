@@ -13,6 +13,7 @@ const openButton = document.querySelector<HTMLButtonElement>("#open-button");
 const playButton = document.querySelector<HTMLButtonElement>("#play-button");
 const timeline = document.querySelector<HTMLInputElement>("#timeline");
 const timeLabel = document.querySelector<HTMLTimeElement>("#time-label");
+const volume = document.querySelector<HTMLInputElement>("#volume");
 const videoName = document.querySelector<HTMLSpanElement>("#video-name");
 const emptyState = document.querySelector<HTMLElement>("#empty-state");
 
@@ -22,6 +23,7 @@ if (
   playButton === null ||
   timeline === null ||
   timeLabel === null ||
+  volume === null ||
   videoName === null ||
   emptyState === null
 ) {
@@ -99,6 +101,10 @@ timeline.addEventListener("input", () => {
     video.currentTime = (Number(timeline.value) / 100) * video.duration;
   }
   updateTimeline();
+});
+
+volume.addEventListener("input", () => {
+  video.volume = Number(volume.value) / 100;
 });
 
 video.addEventListener("play", () => setPlayIcon("pause"));

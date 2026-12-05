@@ -48,7 +48,7 @@ body {
 }
 
 .brand {
-  color: #82b1ff;
+  color: #b8d45c;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -84,8 +84,9 @@ body {
 }
 
 .icon-button:focus-visible,
-.timeline:focus-visible {
-  outline: 2px solid #82b1ff;
+.timeline:focus-visible,
+.volume:focus-visible {
+  outline: 2px solid #b8d45c;
   outline-offset: 2px;
 }
 
@@ -145,13 +146,22 @@ video {
   width: 100%;
   height: 24px;
   margin: 0;
-  accent-color: #82b1ff;
+  accent-color: #b8d45c;
   cursor: pointer;
 }
 
 .timeline:disabled {
   cursor: default;
   accent-color: #5f665f;
+}
+
+.volume {
+  width: 96px;
+  height: 24px;
+  flex: 0 0 96px;
+  margin: 0;
+  accent-color: #b8d45c;
+  cursor: pointer;
 }
 
 #time-label {
@@ -174,5 +184,10 @@ video {
 
   #time-label {
     min-width: 104px;
+  }
+
+  .volume {
+    width: 72px;
+    flex-basis: 72px;
   }
 }
