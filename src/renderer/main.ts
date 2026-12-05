@@ -138,6 +138,7 @@ const setFullscreenIcon = (): void => {
   createIcons({ icons });
 
   if (document.fullscreenElement !== null) {
+    document.body.classList.add("fullscreen-active");
     showFullscreenUi();
   } else {
     if (fullscreenInactiveTimer !== undefined) {
@@ -145,6 +146,7 @@ const setFullscreenIcon = (): void => {
       fullscreenInactiveTimer = undefined;
     }
     document.body.classList.remove("fullscreen-ui-hidden");
+    document.body.classList.remove("fullscreen-active");
   }
 };
 
