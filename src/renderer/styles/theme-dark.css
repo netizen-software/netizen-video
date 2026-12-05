@@ -31,6 +31,13 @@ body {
 .controls {
   display: flex;
   align-items: center;
+  transition: opacity 250ms ease;
+}
+
+.fullscreen-ui-hidden .topbar,
+.fullscreen-ui-hidden .controls {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .topbar {

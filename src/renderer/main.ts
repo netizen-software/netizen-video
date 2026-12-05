@@ -110,6 +110,21 @@ volume.addEventListener("input", () => {
   video.volume = Number(volume.value) / 100;
 });
 
+let fullscreenInactiveTimer: number | undefined;
+
+const showFullscreenUi = (): void => {
+  document.body.classList.remove("fullscreen-ui-hidden");
+  if (fullscreenInactiveTimer !== undefined) {
+    window.clearTimeout(fullscreenInactiveTimer);
+  }
+
+  if (document.fullscreenElement !== null) {
+    fullscreenInactiveTimer = window.setTimeout(() => {
+      document.body.classList.add("fullscreen-ui-hidden");
+    }, 3000);
+  }
+};
+
 const setFullscreenIcon = (): void => {
   const isFullscreen = document.fullscreenElement !== null;
   fullscreenButton.innerHTML = `<i data-lucide="${isFullscreen ? "minimize" : "maximize"}" aria-hidden="true"></i>`;
@@ -121,6 +136,16 @@ const setFullscreenIcon = (): void => {
     ? "Exit fullscreen"
     : "Enter fullscreen";
   createIcons({ icons });
+
+  if (document.fullscreenElement !== null) {
+    showFullscreenUi();
+  } else {
+    if (fullscreenInactiveTimer !== undefined) {
+      window.clearTimeout(fullscreenInactiveTimer);
+      fullscreenInactiveTimer = undefined;
+    }
+    document.body.classList.remove("fullscreen-ui-hidden");
+  }
 };
 
 const toggleFullscreen = (): void => {
@@ -134,6 +159,7 @@ const toggleFullscreen = (): void => {
 fullscreenButton.addEventListener("click", toggleFullscreen);
 
 document.addEventListener("fullscreenchange", setFullscreenIcon);
+document.addEventListener("mousemove", showFullscreenUi);
 
 video.addEventListener("play", () => setPlayIcon("pause"));
 video.addEventListener("pause", () => setPlayIcon("play"));
