@@ -9,11 +9,16 @@ Netizen Video is a minimal Linux video player built with TypeScript and Electron
 - Play local video files.
 - Seek through video with a timeline.
 - Adjust volume and enter or exit fullscreen.
-- `Ctrl+O`: Open a video.
-- `Left Arrow`: Go back 10 seconds.
-- `Right Arrow`: Go forward 10 seconds.
-- `Space`: Toggle play/pause.
-- `F`: Toggle fullscreen.
+
+## Keybinds
+
+| Command                 | Keybind       |
+| ----------------------- | ------------- |
+| Open                    | `Ctrl+O`      |
+| Seek Back 10 Seconds    | `Left Arrow`  |
+| Seek Forward 10 Seconds | `Right Arrow` |
+| Play Or Pause           | `Space`       |
+| Toggle Fullscreen       | `F`           |
 
 ## Requirements
 
