@@ -1,8 +1,9 @@
 # Netizen Video
 
-## Short summary
-
 Netizen Video is a minimal Linux video player built with TypeScript and Electron.
+
+<img width="572" alt="Screenshot From 2026-12-05 03-11-31" src="https://github.com/user-attachments/assets/d969645c-8eb4-4539-8aa1-5b7377a7a58b" />
+
 
 ## Features
 
